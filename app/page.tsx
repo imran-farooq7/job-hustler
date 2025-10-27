@@ -15,8 +15,7 @@ export default function Home() {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg"></div>
-            <span className="text-xl font-bold text-gray-900">JobTrack</span>
+            <span className="text-xl font-bold text-gray-900">Job Hustler</span>
           </div>
           <div className="hidden md:flex items-center space-x-8">
             <Link
