@@ -24,6 +24,8 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { createJob } from "@/actions/job.actions";
+import { toast } from "sonner";
+import { Loader2 } from "lucide-react";
 
 // Form validation schema
 const formSchema = z.object({
@@ -196,7 +198,14 @@ export function CreateJobForm() {
         />
 
         <Button type="submit" className="w-full">
-          Create Job
+          {isPending ? (
+            <span className="flex gap-2">
+              <Loader2 className="animate-spin" />
+              Please wait...
+            </span>
+          ) : (
+            "Create job"
+          )}
         </Button>
       </form>
     </Form>

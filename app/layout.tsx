@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { ReactQueryClientProvider } from "@/context/react-query-provider";
+import { Toaster } from "sonner";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -26,6 +27,7 @@ export default function RootLayout({
         <html lang="en">
           <body className={`${poppins.variable} antialiased`}>{children}</body>
         </html>
+        <Toaster />
       </ClerkProvider>
     </ReactQueryClientProvider>
   );
