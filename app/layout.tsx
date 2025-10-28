@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
+import { ReactQueryClientProvider } from "@/context/react-query-provider";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -20,10 +21,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
-      <html lang="en">
-        <body className={`${poppins.variable} antialiased`}>{children}</body>
-      </html>
-    </ClerkProvider>
+    <ReactQueryClientProvider>
+      <ClerkProvider>
+        <html lang="en">
+          <body className={`${poppins.variable} antialiased`}>{children}</body>
+        </html>
+      </ClerkProvider>
+    </ReactQueryClientProvider>
   );
 }

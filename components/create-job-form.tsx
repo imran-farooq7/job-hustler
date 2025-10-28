@@ -21,6 +21,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import { createJob } from "@/actions/job.actions";
 
 // Form validation schema
 const formSchema = z.object({
@@ -44,6 +47,22 @@ const formSchema = z.object({
 export type CreateJobFormValues = z.infer<typeof formSchema>;
 
 export function CreateJobForm() {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+  const { mutate, isPending } = useMutation({
+    mutationFn: (data: CreateJobFormValues) => createJob(data),
+    onSuccess: (data) => {
+      if (!data.success) {
+        toast.message(data.message);
+        return;
+      }
+      toast.message(data.message);
+      queryClient.invalidateQueries({ queryKey: ["jobs"] });
+      queryClient.invalidateQueries({ queryKey: ["stats"] });
+      queryClient.invalidateQueries({ queryKey: ["jobs"] });
+      router.push("/jobs");
+    },
+  });
   // Initialize form
   const form = useForm<CreateJobFormValues>({
     resolver: zodResolver(formSchema),
@@ -56,7 +75,7 @@ export function CreateJobForm() {
     },
   });
   const onSubmit = (data: CreateJobFormValues) => {
-    console.log(data);
+    mutate(data);
   };
   return (
     <Form {...form}>
