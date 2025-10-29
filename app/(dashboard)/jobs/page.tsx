@@ -1,9 +1,8 @@
 // app/jobs/page.tsx
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import JobList from "@/components/job-list";
-import { fetchJobs, fetchJobLocations } from "@/app/lib/data";
-import SearchForm from "@/components/search-form";
+// import JobList from "@/components/job-list";
+// import SearchForm from "@/components/search-form";
 import {
   dehydrate,
   HydrationBoundary,
@@ -33,8 +32,8 @@ export default async function JobsPage({
       <h1 className="text-3xl font-bold mb-8">Browse Jobs</h1>
 
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <SearchForm />
-        <JobsList />
+        {/* <SearchForm /> */}
+        {/* <JobsList /> */}
       </HydrationBoundary>
     </div>
   );
