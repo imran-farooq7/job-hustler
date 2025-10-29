@@ -4,6 +4,8 @@ import { CreateJobFormValues } from "@/components/create-job-form";
 import prisma from "@/prisma/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import { AllJobsAction } from "@/lib/types";
+import { Job } from "@prisma/client";
 
 const checkAuthUser = async () => {
   const { userId } = await auth();
@@ -31,6 +33,71 @@ export const createJob = async (data: CreateJobFormValues) => {
     return {
       success: false,
       message: "failed to create job",
+    };
+  }
+};
+export const getAllJobs = async ({
+  search,
+  status,
+}: AllJobsAction): Promise<{ jobs: Job[] }> => {
+  const userId = await checkAuthUser();
+  try {
+    if (search) {
+      const jobs: Job[] = await prisma.job.findMany({
+        where: {
+          clerkId: userId,
+          OR: [
+            {
+              position: {
+                contains: search,
+              },
+            },
+            {
+              company: {
+                contains: search,
+              },
+            },
+          ],
+        },
+      });
+      return {
+        jobs,
+      };
+    } else if (status && status !== "all") {
+      const jobs: Job[] = await prisma.job.findMany({
+        where: {
+          clerkId: userId,
+          status,
+          OR: [
+            {
+              position: {
+                contains: search,
+              },
+            },
+            {
+              company: {
+                contains: search,
+              },
+            },
+          ],
+        },
+      });
+      return {
+        jobs,
+      };
+    }
+    const jobs: Job[] = await prisma.job.findMany({
+      where: {
+        clerkId: userId,
+      },
+    });
+    return {
+      jobs,
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      jobs: [],
     };
   }
 };
