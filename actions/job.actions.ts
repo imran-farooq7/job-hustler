@@ -101,3 +101,24 @@ export const getAllJobs = async ({
     };
   }
 };
+export const deleteJob = async (id: number) => {
+  const userId = await checkAuthUser();
+  try {
+    await prisma.job.delete({
+      where: {
+        id,
+        clerkId: userId,
+      },
+    });
+    return {
+      success: true,
+      message: "job deleted successfully",
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      success: false,
+      message: "Failed to delete job",
+    };
+  }
+};
