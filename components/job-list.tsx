@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MapPin, Building2, Calendar, Clock } from "lucide-react";
 import { getAllJobs } from "@/actions/job.actions";
+import DeleteBtn from "./delete-btn";
 
 export default async function JobsList({
   searchParams,
@@ -141,9 +142,7 @@ export default async function JobsList({
             </CardContent>
 
             <div className="p-4 pt-0 mt-auto">
-              <Button variant="destructive" size="lg">
-                Delete
-              </Button>
+              <DeleteBtn id={job.id} />
             </div>
           </Card>
         ))}

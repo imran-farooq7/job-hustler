@@ -6,6 +6,7 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { AllJobsAction } from "@/lib/types";
 import { Job } from "@prisma/client";
+import { refresh } from "next/cache";
 
 const checkAuthUser = async () => {
   const { userId } = await auth();
@@ -110,6 +111,7 @@ export const deleteJob = async (id: number) => {
         clerkId: userId,
       },
     });
+    refresh();
     return {
       success: true,
       message: "job deleted successfully",
