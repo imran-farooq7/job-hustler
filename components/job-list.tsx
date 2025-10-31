@@ -41,7 +41,7 @@ export default async function JobsList({
         return "secondary";
       case "hybrid":
         return "default";
-      case "onsite":
+      case "on-site":
         return "outline";
       default:
         return "outline";
@@ -138,6 +138,14 @@ export default async function JobsList({
                   <Calendar className="h-3 w-3" />
                   <span>Added {formatDate(job.createdAt.toDateString())}</span>
                 </div>
+              </div>
+              <div className="space-y-3 mt-3">
+                {job.location && (
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <MapPin className="h-4 w-4" />
+                    <span>{job.location}</span>
+                  </div>
+                )}
               </div>
             </CardContent>
 

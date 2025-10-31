@@ -22,6 +22,7 @@ export const createJob = async (data: CreateJobFormValues) => {
         mode: data.jobMode,
         position: data.position,
         status: data.jobStatus,
+        location: data.location,
         clerkId: userId,
       },
     });

@@ -16,4 +16,5 @@ model Job {
   company   String
   mode      String
   status    String
+  location  String
 }
