@@ -125,3 +125,24 @@ export const deleteJob = async (id: number) => {
     };
   }
 };
+export const fetchStats = async () => {
+  const userId = await checkAuthUser();
+  try {
+    const stats = await prisma.job.groupBy({
+      where: {
+        clerkId: userId,
+      },
+      by: ["status"],
+      _count: {
+        status: true,
+      },
+    });
+    const stat = stats.reduce((acc, sta) => {
+      acc[sta.status] = sta._count.status;
+      return acc;
+    }, {} as Record<string, number>);
+    return stat;
+  } catch (error) {
+    console.log(error);
+  }
+};
