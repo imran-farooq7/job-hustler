@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { AllJobsAction } from "@/lib/types";
 import { Job } from "@prisma/client";
 import { refresh } from "next/cache";
+import dayjs from "dayjs";
 
 const checkAuthUser = async () => {
   const { userId } = await auth();
@@ -145,4 +146,29 @@ export const fetchStats = async () => {
   } catch (error) {
     console.log(error);
   }
+};
+export const fetchChartsInfo = async () => {
+  const userId = await checkAuthUser();
+  const threeMonthsAgo = dayjs().subtract(3, "month").toDate();
+  try {
+    const jobs = await prisma.job.findMany({
+      where: {
+        clerkId: userId,
+        createdAt: {
+          gte: threeMonthsAgo,
+        },
+      },
+    });
+    const totalApplicationsPerMonth = jobs.reduce((acc, job) => {
+      const date = dayjs(job.createdAt).format("MMM YY");
+      const isExisted = acc.find((job) => job.date === date);
+      if (isExisted) {
+        isExisted.count += 1;
+      } else {
+        acc.push({ date, count: 1 });
+      }
+      return acc;
+    }, [] as Array<{ date: string; count: number }>);
+    return totalApplicationsPerMonth;
+  } catch (error) {}
 };
